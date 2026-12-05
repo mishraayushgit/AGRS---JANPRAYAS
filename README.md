@@ -138,31 +138,6 @@ Evaluated locally via [`scripts/evaluate-triage.ts`](scripts/evaluate-triage.ts)
 
 ---
 
-## 🚀 Quick Start & Commands
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Configure environment variables (optional for offline fallback, required for live Gemini API)
-cp .env.example .env
-
-# 3. Start full-stack dev server (http://localhost:3000)
-npm run dev
-
-# 4. Run 88-sample multilingual classifier evaluation
-npm run eval
-
-# 5. Evaluate live Gemini zero-shot endpoint (requires GEMINI_API_KEY in .env)
-npx tsx scripts/evaluate-triage.ts --live-api
-
-# 6. Type-check and build for production
-npm run lint
-npm run build
-```
-
 ---
 
-## 🛡️ Data Protection & Privacy
 
-Governed under the **Digital Personal Data Protection Act (DPDPA) 2023** and **Mission BHASHINI** guidelines. Citizen voice recordings and identity documents are processed ephemerally in memory without unauthorized third-party persistence.
