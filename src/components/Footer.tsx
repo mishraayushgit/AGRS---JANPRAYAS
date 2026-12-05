@@ -138,11 +138,11 @@ export const Footer: React.FC<FooterProps> = ({
                 title="Go to Overview"
               >
                 <img
-                  src="/janprayas-logo.png"
+                  src="/media/logos/janprayas-logo.png"
                   alt="Jan Prayas - AGRS"
                   className="h-10 sm:h-11 w-auto object-contain max-w-[210px] group-hover:opacity-90 transition-opacity"
                   onError={(e) => {
-                    e.currentTarget.src = "/jansamadhan-logo.png";
+                    e.currentTarget.src = "/media/logos/jansamadhan-official.png";
                   }}
                 />
                 <div className="pl-6 sm:pl-7 -mt-0.5">

@@ -115,7 +115,11 @@ Evaluated locally via [`scripts/evaluate-triage.ts`](scripts/evaluate-triage.ts)
 ```
 ├── api/                         # Vercel Serverless Function entrypoint (/api/*)
 ├── fastapi-backend/             # Optional Python FastAPI service (Mission BHASHINI)
-├── public/                      # Static assets, branding emblems, sector imagery
+├── public/
+│   └── media/
+│       ├── hero/                # Landing & auth hero backdrops (.jpg)
+│       ├── logos/               # Official portal emblems & favicons (.png)
+│       └── sectors/             # Civic infrastructure imagery (.jpeg / .webp)
 ├── scripts/
 │   └── evaluate-triage.ts       # 88-sample multilingual classifier evaluation suite
 ├── src/

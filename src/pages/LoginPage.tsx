@@ -30,9 +30,9 @@ import { JanPrayasLogo } from "../components/JanPrayasLogo";
 import { AuthUserIcon } from "../components/AuthUserIcon";
 import { loginSchema, registerSchema } from "../utils/validation";
 
-// Assets available in /public
-const civicMeshHero = "/civic-mesh-hero.jpg";
-const aiCivicHub = "/ai-civic-hub.jpg";
+// Assets available in /public/media
+const civicMeshHero = "/media/hero/civic-mesh-hero.jpg";
+const aiCivicHub = "/media/hero/ai-civic-hub.jpg";
 
 interface LoginPageProps {
   onLoginSuccess: () => void;
@@ -74,7 +74,7 @@ const SLIDES: SlideItem[] = [
     category: "Public Works Department",
     headline: "Real-time pothole mapping & rapid asphalt remediation squads",
     subtext: "Geo-tagged evidence automatically alerts executive engineers with exact street coordinates.",
-    image: "/road.jpeg",
+    image: "/media/sectors/road.jpeg",
     stats: { label: "Pothole Resolution", value: "94.2%" },
   },
   {
@@ -83,7 +83,7 @@ const SLIDES: SlideItem[] = [
     category: "Jal Jeevan Mission",
     headline: "Detect pipeline leaks and monitor clean municipal water supply",
     subtext: "Civic pressure alerts trigger automated dispatch for valve replacements and quality sampling.",
-    image: "/water.jpeg",
+    image: "/media/sectors/water.jpeg",
     stats: { label: "Daily Water Monitored", value: "4.2M L" },
   },
   {
@@ -92,7 +92,7 @@ const SLIDES: SlideItem[] = [
     category: "Discom & Street Lighting",
     headline: "Automated transformer repairs and smart streetlight tracking",
     subtext: "High-voltage outage dockets are routed directly to emergency lineman dispatch in under 2 minutes.",
-    image: "/electricity.webp",
+    image: "/media/sectors/electricity.webp",
     stats: { label: "Grid Uptime", value: "99.8%" },
   },
   {
@@ -101,7 +101,7 @@ const SLIDES: SlideItem[] = [
     category: "Swachh Bharat Urban",
     headline: "Smart waste segregation & rapid community cleanup drives",
     subtext: "Automated route optimization for waste collection vehicles keeping neighborhoods pristine.",
-    image: "/sanitation.jpeg",
+    image: "/media/sectors/sanitation.jpeg",
     stats: { label: "Cleanliness Index", value: "96.4%" },
   },
 ];

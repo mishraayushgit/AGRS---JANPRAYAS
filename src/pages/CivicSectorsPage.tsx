@@ -63,7 +63,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Rapid Pothole Resolution & Resilient Asphalt Corridors",
     description:
       "Citizen-reported road cratering, sinkholes, missing manhole lids, and arterial asphalt wear are ingested via geotagged phone images and dashcam feeds. Computer Vision models classify defect depth and trigger automatic contractor defect-liability notices.",
-    imageSrc: "/road.jpeg",
+    imageSrc: "/media/sectors/road.jpeg",
     altText: "Indian Road and Highway Infrastructure Maintenance",
     slaTarget: "< 48 Hours",
     complianceRate: "95.8%",
@@ -102,7 +102,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Zero Open-Dumping & High-Velocity Sanitation Squads",
     description:
       "AI-verified sanitation complaints detect overflowing community dumpsters, hazardous bio-waste dumping, and open drain blockages to orchestrate immediate sanitary squad dispatches with mandatory before/after photo verification.",
-    imageSrc: "/sanitation.jpeg",
+    imageSrc: "/media/sectors/sanitation.jpeg",
     altText: "Municipal Sanitation and Waste Clearance Operations",
     slaTarget: "< 24 Hours",
     complianceRate: "98.2%",
@@ -141,7 +141,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Life-Safety Hazard Routing & Feeder Trip Telemetry",
     description:
       "Citizen reports of sparking transformer coils, low-hanging 11kV conductors, waterlogged junction boxes, and blackout clusters trigger instant Tier-1 safety protocols with automatic circuit isolations and lineman dispatch.",
-    imageSrc: "/electricity.webp",
+    imageSrc: "/media/sectors/electricity.webp",
     altText: "Power Grid Electrical Infrastructure and Lineman Maintenance",
     slaTarget: "< 15 Minutes",
     complianceRate: "99.1%",
@@ -180,7 +180,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Classroom Dignity, Drinking Water & Sanitation Audits",
     description:
       "Grievances regarding unsafe school ceilings, non-functional girl student toilets, contaminated RO water filters, and midday meal quality are routed directly to Zilla education councils with priority capital repair disbursements.",
-    imageSrc: "/schools.jpeg",
+    imageSrc: "/media/sectors/schools.jpeg",
     altText: "Public School Infrastructure and Amenities",
     slaTarget: "< 72 Hours",
     complianceRate: "96.3%",
@@ -219,7 +219,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Intelligent Fleet Telematics & Pedestrian Corridor Safety",
     description:
       "Multimodal citizen feedback identifies recurring bus headway delays, broken EV charging hubs, unlit bus stops, and rash driving clusters, triggering dynamic fleet reallocation and smart traffic engineering fixes.",
-    imageSrc: "/transport.jpeg",
+    imageSrc: "/media/sectors/transport.jpeg",
     altText: "Public Bus Transport and Urban Mobility Management",
     slaTarget: "< 36 Hours",
     complianceRate: "94.6%",
@@ -258,7 +258,7 @@ export const SECTOR_DETAILS: SectorDetail[] = [
     headline: "Pipeline Integrity, Leakage Neutralization & Potable Tankers",
     description:
       "Pipeline bursts, dirty water contamination, low water pressure, and illegal booster pump extractions are cross-referenced with municipal pressure transducers to dispatch valve repair squads and backup water tankers.",
-    imageSrc: "/water.jpeg",
+    imageSrc: "/media/sectors/water.jpeg",
     altText: "Potable Water Supply and Municipal Pipeline Infrastructure",
     slaTarget: "< 12 Hours",
     complianceRate: "97.4%",

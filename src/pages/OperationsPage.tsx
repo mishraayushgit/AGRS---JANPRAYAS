@@ -837,7 +837,7 @@ export const OperationsPage: React.FC = () => {
   <div class="page-container">
     <div class="letterhead">
       <div class="letterhead-left">
-        <img src="/janprayas-logo.png" alt="Jan Prayas Logo" style="height: 52px; width: auto; object-fit: contain;" onerror="this.src='/logo.png'" />
+        <img src="/media/logos/janprayas-logo.png" alt="Jan Prayas Logo" style="height: 52px; width: auto; object-fit: contain;" onerror="this.src='/media/logos/jansamadhan-official.png'" />
         <div>
           <h1 class="letterhead-title">JAN PRAYAS (AGRS)</h1>
           <div class="letterhead-sub">AI Multimodal Citizen Grievance Redressal & Rapid Ward Dispatch</div>
@@ -1741,11 +1741,11 @@ export const OperationsPage: React.FC = () => {
                     {/* The Logo on the Letter */}
                     <div className="flex items-center gap-3">
                       <img
-                        src="/janprayas-logo.png"
+                        src="/media/logos/janprayas-logo.png"
                         alt="Jan Prayas Official Seal"
                         className="h-12 w-auto object-contain"
                         onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = "/logo.png";
+                          (e.currentTarget as HTMLImageElement).src = "/media/logos/jansamadhan-official.png";
                         }}
                       />
                       <div>

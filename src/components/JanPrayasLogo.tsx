@@ -30,7 +30,7 @@ export const JanPrayasLogo: React.FC<JanPrayasLogoProps> = ({
       {!imageError ? (
         <div className="flex items-center">
           <img
-            src="/janprayas-logo.png"
+            src="/media/logos/janprayas-logo.png"
             alt="Jan Prayas - National AI Multimodal Grievance Redressal System"
             className={`${heightClass} w-auto object-contain drop-shadow-xs`}
             onError={() => {
@@ -43,7 +43,7 @@ export const JanPrayasLogo: React.FC<JanPrayasLogoProps> = ({
         /* Fallback if PNG asset is unavailable */
         <div className="flex items-center gap-2">
           <img
-            src="/jansamadhan-official.png"
+            src="/media/logos/jansamadhan-official.png"
             alt="Jan Prayas Emblem"
             className={`${heightClass} w-auto object-contain`}
             onError={() => {

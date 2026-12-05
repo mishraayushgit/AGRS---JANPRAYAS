@@ -39,7 +39,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: " & safer roads across India.",
     description:
       "Citizen-reported road damage, cratering, and bridge structural defects are verified via Computer Vision, automatically clustered by ward GPS, and assigned for rapid asphalt patching.",
-    imageSrc: "/road.jpeg",
+    imageSrc: "/media/sectors/road.jpeg",
     altText: "Rapid pothole resolution and Indian road infrastructure",
     civicTags: [
       "Computer Vision Pothole Verification",
@@ -64,7 +64,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: " for healthy communities.",
     description:
       "AI-verified sanitation complaints detect overflowing dumpsters, black spots, and toxic drain blockages to orchestrate immediate sanitary squad dispatches with before/after photo verification.",
-    imageSrc: "/sanitation.jpeg",
+    imageSrc: "/media/sectors/sanitation.jpeg",
     altText: "Cleaner streets and municipal sanitation management",
     civicTags: [
       "Vision AI Waste Hotspot Mapping",
@@ -89,7 +89,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: ".",
     description:
       "Citizen reports of sparking transformers, sagging high-voltage wires, and blackout zones trigger immediate Tier-1 emergency safety protocol with live lineman GPS dispatch.",
-    imageSrc: "/electricity.webp",
+    imageSrc: "/media/sectors/electricity.webp",
     altText: "Electrical grid safety and rapid response lineman work",
     civicTags: [
       "High-Risk Voltage Safety Triage",
@@ -114,7 +114,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: ".",
     description:
       "Grievances regarding broken classroom infrastructure, RO drinking water scarcity, midday meal quality, and pupil sanitation are routed directly to Zilla education officers for transparent grant allocation.",
-    imageSrc: "/schools.jpeg",
+    imageSrc: "/media/sectors/schools.jpeg",
     altText: "Public school classroom infrastructure and services",
     civicTags: [
       "Facility & Classroom Audit",
@@ -139,7 +139,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: " for all citizens.",
     description:
       "Multimodal citizen feedback identifies recurring bus route delays, EV charging station breakdowns, and unsafe pedestrian corridors, triggering fleet reallocation and traffic engineering repairs.",
-    imageSrc: "/transport.jpeg",
+    imageSrc: "/media/sectors/transport.jpeg",
     altText: "Public bus transport and citizen urban mobility",
     civicTags: [
       "Corridor Safety Diagnostics",
@@ -164,7 +164,7 @@ export const CIVIC_SLIDES: CivicSlide[] = [
     headingSuffix: ".",
     description:
       "Pipeline bursts, water contamination, and supply shortages are instantly cross-referenced with municipal flow meters to dispatch repair teams and deploy backup water tankers to affected residential zones.",
-    imageSrc: "/water.jpeg",
+    imageSrc: "/media/sectors/water.jpeg",
     altText: "Clean water supply and municipal pipeline utilities",
     civicTags: [
       "Pipeline Rupture Auto-Clustering",
