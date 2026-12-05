@@ -15,6 +15,7 @@ import {
   NotificationChannel,
 } from "../types";
 import { loginSchema, registerSchema } from "../utils/validation";
+import { classifyGrievanceText } from "../utils/triageClassifier";
 import {
   auth,
   db,
@@ -1271,127 +1272,14 @@ export const GrievanceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const citPhone = params.citizen_phone || currentUser?.phone || "+91 98765 43210";
     const citEmail = params.citizen_email || currentUser?.email || "ayushgulshan31@gmail.com";
 
-    // Auto-triage logic using fine-tuned Indic Civic Classifier
-    const lower = (params.extracted_text || "").toLowerCase();
-
-    // 1. Keyword weights calculation for all 4 departments
-    let powerScore = 0;
-    let waterScore = 0;
-    let roadsScore = 0;
-    let sanitationScore = 0;
-
-    const powerKeywords = [
-      "light", "bijli", "bijali", "power", "current", "wire", "taar", "tar", "spark", "sparking",
-      "transformer", "voltage", "blackout", "load shedding", "power cut", "power outage", "meter",
-      "substation", "feeder", "short circuit", "shortcircuit", "fuse", "electric", "electrical",
-      "electricity", "khamba", "pole", "street light", "streetlight", "andhera", "batti", "vidyut",
-      "electrocution", "shock", "11kv", "33kv", "440v", "phase", "trip", "tripping", "generator",
-      "light nahi", "light nhi", "light chali", "light gyi", "light gai", "bijli gul", "no light",
-      "no power", "pichle 2 din se light", "2 din se light", "batti gul", "batti chali gayi",
-      "light chali gayi", "light nahi aa rahi", "phase ud gaya", "transformer phat gaya",
-      "meter jal gaya", "taar toot gaya", "taar latak raha", "voltage kam", "dim light"
-    ];
-    for (const kw of powerKeywords) {
-      if (lower.includes(kw)) powerScore += kw.includes(" ") ? 8 : 4;
-    }
-
-    const waterKeywords = [
-      "water", "paani", "pani", "jal", "peene ka paani", "peene ka pani", "drinking water",
-      "canal", "nehar", "nahar", "nal", "tap", "pipeline", "pipe line", "pipe leak", "pipe", "motor",
-      "borewell", "sump", "tanker", "ganda paani", "ganda pani", "polluted water", "jal board",
-      "jal vibhag", "dry tap", "dry wells", "well", "kuan", "handpump", "hand pump", "water supply",
-      "water leak", "water leakage", "jal shakti", "paani nahi", "pani nahi", "pani nhi", "pani band",
-      "paani band", "peela paani", "kala paani", "subah se paani", "2 din se paani", "3 din se paani",
-      "paani supply", "nal sookha", "nal sukha", "tanki khali", "submersible", "paani me badboo",
-      "paani me keede", "dhar nahi aa rahi", "peene ka paani band", "chapa kal", "tubewell"
-    ];
-    for (const kw of waterKeywords) {
-      if (lower.includes(kw)) waterScore += kw.includes(" ") ? 8 : 4;
-    }
-
-    const roadsKeywords = [
-      "road", "sadak", "rasta", "raasta", "pothole", "potholes", "gaddha", "gaddhe", "khadda",
-      "khadde", "sinkhole", "flyover", "bridge", "footpath", "foot-path", "culvert", "pavement",
-      "asphalt", "caved in", "broken road", "speed breaker", "speedbreaker", "divider",
-      "traffic light", "traffic signal", "guard rail", "guardrail", "zebra crossing",
-      "open manhole", "khula manhole", "road broken", "pwd", "sadak tooti", "sadak kharab",
-      "sadak dhas", "sadak toot", "bada gaddha", "accident prone", "manhole ka dhakkan",
-      "dhakkan gayab", "flyover toot", "divider toot", "rasta band", "caved road", "sadak ukhad"
-    ];
-    for (const kw of roadsKeywords) {
-      if (lower.includes(kw)) roadsScore += kw.includes(" ") ? 8 : 4;
-    }
-
-    const sanitationKeywords = [
-      "kachra", "kachda", "kuda", "kooda", "garbage", "trash", "waste", "dump", "dumping",
-      "sanitation", "safai", "safayi", "sweeper", "cleanliness", "drain", "drainage",
-      "naali", "nali", "naala", "nala", "gutter", "badboo", "smell", "stink", "mosquito", "machhar",
-      "dengue", "malaria", "epidemic", "dead animal", "dead dog", "carcass",
-      "biomedical", "hospital waste", "syringes", "toilet", "shauchalaya", "urinal",
-      "swachh", "swachhata", "kachre ka dher", "kooda nahi uthaya", "naali overflow",
-      "naali jaam", "gutter overflow", "koodedaana", "safai nahi hui", "safai karmi",
-      "mara hua janwar", "gandagi phaili", "durgandh", "ganda naala"
-    ];
-    for (const kw of sanitationKeywords) {
-      if (lower.includes(kw)) sanitationScore += kw.includes(" ") ? 8 : 4;
-    }
-
-    const deptScores = [
-      { dept: "Power & Electricity" as DepartmentType, score: powerScore },
-      { dept: "Water Resources" as DepartmentType, score: waterScore },
-      { dept: "Roads & Infrastructure" as DepartmentType, score: roadsScore },
-      { dept: "Public Health & Sanitation" as DepartmentType, score: sanitationScore },
-    ];
-    deptScores.sort((a, b) => b.score - a.score);
-
-    const highest = deptScores[0];
-    let assignedDept: DepartmentType = params.assigned_department || "Power & Electricity";
-
-    if (!params.assigned_department) {
-      if (highest.score > 0) {
-        assignedDept = highest.dept;
-      } else {
-        assignedDept = "Power & Electricity";
-      }
-    } else {
-      // Universal Cross-Department Safety Override:
-      // If caller passed a department with lower score and another department has a clear keyword victory,
-      // override to the winning department!
-      const passedDeptScore = deptScores.find((d) => d.dept === params.assigned_department)?.score || 0;
-      if (highest.score >= 4 && highest.score > passedDeptScore) {
-        assignedDept = highest.dept;
-      }
-    }
-
-    let urgencyScore = params.urgency_score !== undefined ? params.urgency_score : 90;
-    if (params.urgency_score === undefined) {
-      if (assignedDept === "Power & Electricity") {
-        urgencyScore = lower.includes("spark") || lower.includes("wire") || lower.includes("current") || lower.includes("blast")
-          ? 98
-          : lower.includes("light nahi") || lower.includes("power cut") || lower.includes("blackout") || lower.includes("transformer")
-          ? 94
-          : 86;
-      } else if (assignedDept === "Water Resources") {
-        urgencyScore = lower.includes("ganda") || lower.includes("contamination") || lower.includes("pipeline phat") || lower.includes("rupture")
-          ? 96
-          : lower.includes("paani nahi") || lower.includes("drinking") || lower.includes("dry tap")
-          ? 92
-          : 84;
-      } else if (assignedDept === "Roads & Infrastructure") {
-        urgencyScore = lower.includes("manhole") || lower.includes("sinkhole") || lower.includes("accident") || lower.includes("bridge") || lower.includes("collapse")
-          ? 97
-          : lower.includes("gaddha") || lower.includes("pothole") || lower.includes("sadak tooti")
-          ? 90
-          : 82;
-      } else {
-        // Public Health & Sanitation
-        urgencyScore = lower.includes("biomedical") || lower.includes("dead") || lower.includes("dengue") || lower.includes("epidemic")
-          ? 95
-          : lower.includes("overflow") || lower.includes("gutter") || lower.includes("badboo") || lower.includes("kooda")
-          ? 88
-          : 78;
-      }
-    }
+    // Auto-triage logic using shared Indic Civic Classifier
+    const triage = classifyGrievanceText(
+      params.extracted_text || "",
+      params.assigned_department,
+      params.urgency_score
+    );
+    const assignedDept: DepartmentType = triage.assignedDepartment;
+    const urgencyScore = triage.urgencyScore;
 
     let urgencyTier: UrgencyTier = urgencyScore >= 90 ? "TIER_1_CRITICAL" : urgencyScore >= 70 ? "TIER_2_HIGH" : "TIER_3_ROUTINE";
     let slaWindow = urgencyScore >= 95 ? "< 15 MIN" : urgencyScore >= 90 ? "< 1 HR" : urgencyScore >= 70 ? "< 4 HR" : "< 24 HR";

@@ -4,6 +4,8 @@ import path from "path";
 import multer from "multer";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
+import { classifyGrievanceText } from "./src/utils/triageClassifier";
+import type { DepartmentType } from "./src/types";
 
 const upload = multer({ storage: multer.memoryStorage() });
 
@@ -243,74 +245,12 @@ Return strictly valid JSON matching the schema.`;
       }
 
       // Indic Civic Routing Safety Verification (guarantees accurate departmental dispatch across ALL departments)
-      const textForTriage = ((parsed.extracted_text || "") + " " + (direct_text || "")).toLowerCase();
-      
-      let pScore = 0;
-      let wScore = 0;
-      let rScore = 0;
-      let sScore = 0;
+      const textForTriage = `${parsed.extracted_text || ""} ${direct_text || ""}`.trim();
+      const triage = classifyGrievanceText(textForTriage, parsed.assigned_department as DepartmentType);
+      const maxKeywordScore = Math.max(...Object.values(triage.scores));
 
-      const pKws = [
-        "light", "bijli", "bijali", "power", "current", "wire", "taar", "tar", "spark", "sparking",
-        "transformer", "voltage", "blackout", "load shedding", "power cut", "power outage", "meter",
-        "substation", "feeder", "short circuit", "shortcircuit", "fuse", "electric", "electrical",
-        "electricity", "khamba", "pole", "street light", "streetlight", "andhera", "batti", "vidyut",
-        "electrocution", "shock", "11kv", "33kv", "440v", "phase", "trip", "tripping", "generator",
-        "light nahi", "light nhi", "light chali", "light gyi", "light gai", "bijli gul", "no light",
-        "no power", "pichle 2 din se light", "2 din se light", "batti gul", "dim light", "low voltage"
-      ];
-      for (const kw of pKws) {
-        if (textForTriage.includes(kw)) pScore += kw.includes(" ") ? 8 : 4;
-      }
-
-      const wKws = [
-        "water", "paani", "pani", "jal", "peene ka paani", "peene ka pani", "drinking water",
-        "canal", "nehar", "nahar", "nal", "tap", "pipeline", "pipe line", "pipe leak", "pipe", "motor",
-        "borewell", "sump", "tanker", "ganda paani", "ganda pani", "polluted water", "jal board",
-        "jal vibhag", "dry tap", "dry wells", "well", "kuan", "handpump", "hand pump", "water supply",
-        "water leak", "water leakage", "jal shakti", "paani nahi", "pani nahi", "pani nhi", "pani band",
-        "paani band", "peela paani", "subah se paani", "2 din se paani", "3 din se paani", "paani supply",
-        "nal sookha", "tanki khali"
-      ];
-      for (const kw of wKws) {
-        if (textForTriage.includes(kw)) wScore += kw.includes(" ") ? 8 : 4;
-      }
-
-      const rKws = [
-        "road", "sadak", "rasta", "raasta", "pothole", "potholes", "gaddha", "gaddhe", "khadda",
-        "khadde", "sinkhole", "flyover", "bridge", "footpath", "foot-path", "culvert", "pavement",
-        "asphalt", "caved in", "broken road", "speed breaker", "speedbreaker", "divider",
-        "traffic light", "traffic signal", "guard rail", "guardrail", "zebra crossing",
-        "open manhole", "khula manhole", "road broken", "pwd", "sadak tooti", "sadak kharab",
-        "sadak dhas", "sadak toot", "bada gaddha", "accident prone", "manhole ka dhakkan"
-      ];
-      for (const kw of rKws) {
-        if (textForTriage.includes(kw)) rScore += kw.includes(" ") ? 8 : 4;
-      }
-
-      const sKws = [
-        "kachra", "kachda", "kuda", "kooda", "garbage", "trash", "waste", "dump", "dumping",
-        "sanitation", "safai", "safayi", "sweeper", "cleanliness", "drain", "drainage",
-        "naali", "nali", "naala", "nala", "gutter", "badboo", "smell", "stink", "mosquito", "machhar",
-        "dengue", "malaria", "epidemic", "dead animal", "dead dog", "carcass",
-        "biomedical", "hospital waste", "syringes", "toilet", "shauchalaya", "urinal",
-        "swachh", "swachhata", "kachre ka dher", "kooda nahi uthaya", "naali overflow",
-        "naali jaam", "gutter overflow"
-      ];
-      for (const kw of sKws) {
-        if (textForTriage.includes(kw)) sScore += kw.includes(" ") ? 8 : 4;
-      }
-
-      const deptScores = [
-        { dept: "Power & Electricity", score: pScore },
-        { dept: "Water Resources", score: wScore },
-        { dept: "Roads & Infrastructure", score: rScore },
-        { dept: "Public Health & Sanitation", score: sScore },
-      ];
-      deptScores.sort((a, b) => b.score - a.score);
-
-      if (deptScores[0].score >= 4) {
-        parsed.assigned_department = deptScores[0].dept;
+      if (maxKeywordScore >= 4) {
+        parsed.assigned_department = triage.assignedDepartment;
         parsed.ai_confidence_score = Math.max(parsed.ai_confidence_score || 0.95, 0.97);
       }
 
